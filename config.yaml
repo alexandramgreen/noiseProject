@@ -1,0 +1,40 @@
+# Dataset parameters
+# Only one (simple) type of dataset for the timebeing
+dataset:
+  n_samples: 200
+  n_features: 2
+  n_classes: 2
+  class_0_mean: 0.0
+  class_1_mean: 2.5
+  class_std: 1.0  # Standard deviation for BOTH classes
+
+# Train/test split
+split:
+  test_size: 0.30
+
+# Noise configuration
+noise:
+  # Target: "label", "quantitative", or "qualitative"
+  target: "label"
+  
+  # - For "label" or "qualitative": probability of flipping each label [0, 1]
+  # - For "quantitative": scale of noise (std for gaussian, half-width for uniform)
+  levels: [0.0, 0.25, 0.50, 0.75, 1.00]
+  
+  # Feature-specific settings (only used for quantitative/qualitative noise)
+  feature_indices: null  # null = all features, or list like [0, 1]
+  
+  quantitative:
+    distribution: "gaussian"  # "gaussian" or "uniform"
+  
+  # Qualitative noise settings (for future use with categorical features)
+  qualitative:
+    # Map feature index to list of possible categories
+    # Example: {0: [0, 1, 2], 1: [0, 1]}
+    # null = infer from data
+    category_maps: null
+
+# Experiment settings
+experiment:
+  n_runs: 20
+  random_seed_base: 100  # Base seed for reproducibility
