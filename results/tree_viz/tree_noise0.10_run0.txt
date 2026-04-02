@@ -1,0 +1,40 @@
+Noise Level: 10.00% | Run: 1
+Depth: 6 | Leaves: 13
+============================================================
+|--- feature_2 <= 1.18
+|   |--- feature_0 <= 1.02
+|   |   |--- feature_1 <= 1.32
+|   |   |   |--- feature_1 <= 0.83
+|   |   |   |   |--- class: 0
+|   |   |   |--- feature_1 >  0.83
+|   |   |   |   |--- feature_2 <= 0.64
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- feature_2 >  0.64
+|   |   |   |   |   |--- feature_0 <= 0.24
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- feature_0 >  0.24
+|   |   |   |   |   |   |--- class: 1
+|   |   |--- feature_1 >  1.32
+|   |   |   |--- feature_0 <= 0.24
+|   |   |   |   |--- class: 0
+|   |   |   |--- feature_0 >  0.24
+|   |   |   |   |--- class: 1
+|   |--- feature_0 >  1.02
+|   |   |--- feature_2 <= 0.30
+|   |   |   |--- class: 0
+|   |   |--- feature_2 >  0.30
+|   |   |   |--- feature_1 <= 0.23
+|   |   |   |   |--- feature_0 <= 1.55
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- feature_0 >  1.55
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- feature_1 >  0.23
+|   |   |   |   |--- class: 1
+|--- feature_2 >  1.18
+|   |--- feature_0 <= 0.48
+|   |   |--- feature_1 <= 0.56
+|   |   |   |--- class: 0
+|   |   |--- feature_1 >  0.56
+|   |   |   |--- class: 1
+|   |--- feature_0 >  0.48
+|   |   |--- class: 1

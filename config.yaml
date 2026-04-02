@@ -1,40 +1,38 @@
-# Dataset parameters
-# Only one (simple) type of dataset for the timebeing
 dataset:
-  n_samples: 200
-  n_features: 2
+  n_samples: 100000
+  n_features: 3
   n_classes: 2
-  class_0_mean: 0.0
-  class_1_mean: 2.5
-  class_std: 1.0  # Standard deviation for BOTH classes
+  maj_percentage: 0.95
+  class_0_mean: [0.0, 0.0, 0.0]
+  class_1_mean: [1.0, 1.0, 1.0]
+  class_std: [0.45, 0.45, 0.45] # switched from 0.45
 
-# Train/test split
 split:
-  test_size: 0.30
+  test_size: 0.25
 
-# Noise configuration
 noise:
-  # Target: "label", "quantitative", or "qualitative"
-  target: "label"
+  # "label", "quantitative", or "combination"
+  target: "combination"
   
-  # - For "label" or "qualitative": probability of flipping each label [0, 1]
-  # - For "quantitative": scale of noise (std for gaussian, half-width for uniform)
-  levels: [0.0, 0.25, 0.50, 0.75, 1.00]
+  level_presets:
+    label: [0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 0.99]
+    quantitative: [0.0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0, 4.0, 5.0]
   
-  # Feature-specific settings (only used for quantitative/qualitative noise)
-  feature_indices: null  # null = all features, or list like [0, 1]
+  feature_indices: [0, 1, 2]
   
   quantitative:
-    distribution: "gaussian"  # "gaussian" or "uniform"
-  
-  # Qualitative noise settings (for future use with categorical features)
-  qualitative:
-    # Map feature index to list of possible categories
-    # Example: {0: [0, 1, 2], 1: [0, 1]}
-    # null = infer from data
-    category_maps: null
+    distribution: "gaussian"
 
-# Experiment settings
+  label:
+    affected_labels: [0, 1]
+    # What proportion of the total flipped labels come from each class.
+    # Must sum to 1.0. Set to null for uniform Bernoulli (original behavior).
+    # Example: {0: 0.70, 1: 0.30} means 70% of flips come from class 0, 30% from class 1.
+    # Guardrail: if a class runs out of samples, it caps there; the ratio is
+    # maintained as closely as possible, but actual noise level may be lower than requested.
+    # {0: 1, 1: 0}
+    flip_ratios: {0: 1, 1: 0}
+
 experiment:
-  n_runs: 20
-  random_seed_base: 100  # Base seed for reproducibility
+  n_runs: 30
+  random_seed_base: 1002  # Base seed for reproducibility
