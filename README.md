@@ -1,6 +1,6 @@
 # noiseProject
 
-Code for *"A Theoretical and Empirical Approach to Interpreting Model Performance under Noise for Imbalanced Classes"* (Alexandra Green, Duke University, 2026), plus follow-up experiments.
+To be written up in more detail. The first report from my independent study is being extended :)
 
 ## Contents
 | Path | What it is |
