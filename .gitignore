@@ -205,3 +205,10 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+# data and caches for error_structure/
+error_structure/data/
+*.npz
+# old local environment
+myenv/
+results/tree_viz/
+results/syntheticdata/
